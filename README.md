@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/cadernos-8-1C2A44?style=for-the-badge&labelColor=1C2A44&color=C99A3E" alt="8 cadernos">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-1C2A44?style=for-the-badge&labelColor=1C2A44&color=F4EDE0" alt="Licença MIT"></a>
   <a href="https://doi.org/10.5281/zenodo.24277459"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24277459-1C2A44?style=for-the-badge&logo=zenodo&logoColor=C99A3E&labelColor=1C2A44&color=C99A3E" alt="DOI 10.5281/zenodo.24277459"></a>
+  <a href="https://agingadosnumeros.github.io/"><img src="https://img.shields.io/badge/site_do_livro-agingadosnumeros.github.io-1C2A44?style=for-the-badge&labelColor=1C2A44&color=C99A3E" alt="Site do livro: agingadosnumeros.github.io"></a>
 </p>
 
 <br>
@@ -15,6 +16,8 @@
 > **Na capoeira, a ginga é o movimento de base:** nunca parado, sempre pronto para responder ao outro. Neste livro, a ginga é a dos números. Somar, multiplicar, comparar e corrigir, de novo e de novo, até que uma máquina pareça entender.
 
 Este repositório reúne os notebooks do **livro de exercícios** que acompanha o livro-texto *A ginga dos números: inteligência artificial conta a conta*, de Bruno Menezes.
+
+Conheça o livro, veja os capítulos e baixe o PDF gratuito no site: **[agingadosnumeros.github.io](https://agingadosnumeros.github.io/)**.
 
 Cada caderno refaz em Python, passo a passo, os exemplos numéricos de um capítulo do livro-texto. Todo o código está **comentado linha a linha**, pensando em quem nunca programou. Os números que aparecem na tela devem ser os mesmos do livro.
 
