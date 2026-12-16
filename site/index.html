@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A ginga dos números · inteligência artificial conta a conta</title>
+  <meta name="description" content="Livro gratuito de Bruno Menezes: inteligência artificial conta a conta, do neurônio de 1943 aos modelos que agem e decidem. 9 capítulos, 78 exemplos resolvidos, livro de exercícios e notebooks prontos para o Google Colab.">
+  <meta name="author" content="Bruno Menezes">
+  <meta name="theme-color" content="#1C2A44">
+  <link rel="canonical" href="https://agingadosnumeros.github.io/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="book">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="A ginga dos números · inteligência artificial conta a conta">
+  <meta property="og:description" content="Do neurônio de 1943 aos modelos que agem e decidem, com 78 exemplos resolvidos à mão. Livro gratuito, com exercícios e notebooks para o Colab.">
+  <meta property="og:url" content="https://agingadosnumeros.github.io/">
+  <meta property="og:image" content="https://agingadosnumeros.github.io/img/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "A ginga dos números: inteligência artificial conta a conta",
+    "alternativeHeadline": "Do neurônio de 1943 aos modelos que agem e decidem",
+    "author": {"@type": "Person", "name": "Bruno Menezes", "url": "https://brunoleomenezes.github.io/", "sameAs": ["https://orcid.org/0000-0001-6249-2395", "http://lattes.cnpq.br/7671983530035555"]},
+    "inLanguage": "pt-BR",
+    "datePublished": "2026",
+    "publisher": {"@type": "Organization", "name": "Zenodo"},
+    "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.24277459"},
+    "url": "https://doi.org/10.5281/zenodo.24277459",
+    "isAccessibleForFree": true,
+    "image": "https://agingadosnumeros.github.io/img/capa-livro-texto.jpg"
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ícones reutilizados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1m2 5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#topo">A ginga <span>dos números</span></a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#o-livro">O livro</a>
+      <a href="#metodo">O método</a>
+      <a href="#capitulos">Capítulos</a>
+      <a href="#estudar">Exercícios e código</a>
+      <a href="#autor">Autor</a>
+      <a href="#citar">Como citar</a>
+      <a class="btn btn-gold" href="https://doi.org/10.5281/zenodo.24277459"><svg><use href="#i-down"/></svg>Baixar grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ===================== CAPA ===================== -->
+  <section class="hero" id="topo" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Livro-texto · Inteligência artificial aplicada</span>
+        <h1>A ginga <span class="gold">dos números</span></h1>
+        <p class="subtitle">Inteligência artificial conta a conta: do neurônio de 1943 aos modelos que agem e decidem.</p>
+        <div class="formulas" aria-label="Fórmulas que o livro calcula à mão">
+          <span>Σ wᵢxᵢ ≥ θ</span><span>softmax(QKᵀ/√d)</span><span>−ln p(xₜ | x&lt;ₜ)</span><span>p ≥ 1 − R/L</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://doi.org/10.5281/zenodo.24277459"><svg><use href="#i-down"/></svg>Baixar o livro grátis</a>
+          <a class="btn btn-ghost" href="#capitulos"><svg><use href="#i-book"/></svg>Ver os capítulos</a>
+        </div>
+        <p class="doi-line">PDF gratuito no Zenodo · DOI <a href="https://doi.org/10.5281/zenodo.24277459">10.5281/zenodo.24277459</a></p>
+      </div>
+      <a class="cover-stage" href="https://doi.org/10.5281/zenodo.24277459" aria-label="Baixar o livro no Zenodo">
+        <img src="img/capa-livro-texto.jpg" width="910" height="1287" alt="Capa do livro A ginga dos números, de Bruno Menezes: título em creme e dourado sobre azul-marinho e faixas onduladas inspiradas no calçadão de Copacabana.">
+      </a>
+    </div>
+    <div class="waves" aria-hidden="true"></div>
+    <div class="goldline" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===================== NÚMEROS ===================== -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>9</b><span>capítulos</span></div>
+      <div class="stat"><b>78</b><span>exemplos resolvidos à mão</span></div>
+      <div class="stat"><b>8</b><span>listas de exercícios</span></div>
+      <div class="stat"><b>8</b><span>notebooks para o Colab</span></div>
+      <div class="stat"><b>0</b><span>reais para ler e estudar</span></div>
+    </div>
+  </div>
+
+  <!-- ===================== O LIVRO ===================== -->
+  <section id="o-livro">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="kicker">Sobre o título</span>
+        <blockquote class="epigraph">Na capoeira, a ginga é o movimento de base: nunca parado, sempre pronto para responder ao outro. Neste livro, a ginga é a dos números.</blockquote>
+        <p>Somar, multiplicar, comparar e corrigir, de novo e de novo, até que uma máquina pareça entender. <strong>Um modelo de linguagem só sabe fazer conta.</strong> Este livro mostra qual conta, e faz cada uma delas à mão, com números pequenos o bastante para caber na calculadora.</p>
+        <p>São 78 exemplos numéricos resolvidos e conferidos, sempre no mesmo cenário: a <em>ServiPro</em>, um escritório fictício de serviços administrativos. Em cada passo, o mesmo método: prever, observar e explicar, e depois limitar, verificar e perguntar o que o número significa.</p>
+        <div class="wave-mini" aria-hidden="true"></div>
+      </div>
+      <div class="reveal">
+        <div class="callout">
+          <h3>Para quem é</h3>
+          <p>Escrito a partir da sala de aula, <strong>para quem começa sem programação e sem matemática avançada</strong>, e quer entender, e não só usar.</p>
+          <ul class="checklist">
+            <li>Estudantes de cursos técnicos, de graduação e de especialização em computação e áreas próximas.</li>
+            <li>Professores que procuram um material em português, com exemplos que fecham na calculadora.</li>
+            <li>Profissionais que usam assistentes de IA no dia a dia e querem saber o que acontece por dentro.</li>
+            <li>Qualquer pessoa curiosa que prefere conferir a conta a acreditar na propaganda.</li>
+          </ul>
+        </div>
+        <div class="callout" style="margin-top:1.25rem">
+          <h3>Sobre a capa</h3>
+          <p>O padrão de faixas onduladas foi desenhado por programa, em homenagem ao calçadão da praia de Copacabana, no Rio de Janeiro. As fórmulas são as que o livro calcula à mão: a soma ponderada do neurônio, a atenção do Transformer, a perda de um modelo de linguagem e o limiar de uma porta de confiança.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MÉTODO ===================== -->
+  <section class="sec-navy" id="metodo">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">O método</span>
+        <h2>Seis hábitos que não se desatualizam</h2>
+        <p class="lead">O livro não tenta cobrir toda a inteligência artificial. Ele trata das ideias que sustentam quase tudo o que se vê nos produtos de hoje, e ensina a refazê-las com as próprias mãos.</p>
+      </div>
+      <div class="habits">
+        <article class="habit core reveal"><span class="n">01</span><h3>Prever</h3><p>Antes de calcular, apostar no resultado.</p><q>O que eu espero que aconteça, e por quê?</q></article>
+        <article class="habit core reveal"><span class="n">02</span><h3>Observar</h3><p>Rodar o exemplo e olhar o número que sai.</p><q>O que realmente aconteceu?</q></article>
+        <article class="habit core reveal"><span class="n">03</span><h3>Explicar</h3><p>Dizer com as próprias palavras por que deu assim.</p><q>Por que o resultado diferiu da minha aposta?</q></article>
+        <article class="habit reveal"><span class="n">04</span><h3>Limitar</h3><p>Dar ao sistema só o poder de que ele precisa.</p><q>Qual é o pior que pode acontecer, e quem aprova?</q></article>
+        <article class="habit reveal"><span class="n">05</span><h3>Verificar</h3><p>Conferir com uma segunda via independente.</p><q>Como eu saberia se isso estivesse errado?</q></article>
+        <article class="habit reveal"><span class="n">06</span><h3>Medir o que o número significa</h3><p>Descobrir o que um valor mede antes de confiar nele.</p><q>Esta probabilidade acerta o que diz acertar?</q></article>
+      </div>
+      <p class="habit-note reveal">“Um modelo bem calibrado é aquele que sabe dizer o quanto não sabe, e um bom estudante também.” <span style="color:var(--gold)">· Capítulo 9</span></p>
+    </div>
+  </section>
+
+  <!-- ===================== CAPÍTULOS ===================== -->
+  <section class="sec-cream" id="capitulos">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="kicker">Sumário</span>
+        <h2>Nove capítulos, uma mesma conta</h2>
+        <p class="lead">A mesma conta elementar (multiplicar, somar, comparar, corrigir), repetida com cada vez mais escala. Abra a lista de exemplos de cada capítulo ou vá direto ao notebook no Google Colab.</p>
+      </div>
+
+      <div class="chapters">
+
+        <article class="chap reveal">
+          <img src="img/cap01.svg" loading="lazy" width="1280" height="640" alt="Capítulo 1. A evolução da inteligência artificial">
+          <div class="body">
+            <div class="meta">Capítulo 1 <em>p. 13 · 8 exemplos</em></div>
+            <h3>A evolução da inteligência artificial</h3>
+            <p>Setenta e cinco anos em seis fases, do neurônio formal de 1943 aos modelos-fundação e à IA que faz ciência, reconstruídos a partir da literatura primária.</p>
+            <details><summary>Exemplos resolvidos</summary><ol>
+              <li>O neurônio de 1943 calculando o E lógico</li>
+              <li>Quanta informação existe em uma resposta</li>
+              <li>O perceptron aprendendo sozinho o mesmo E lógico</li>
+              <li>Por que empilhar camadas resolve o XOR</li>
+              <li>Uma rodada completa de retropropagação</li>
+              <li>A recompensa caminhando para trás</li>
+              <li>A atenção calculando os pesos na hora</li>
+              <li>O que significa maximizar a soma dos logaritmos</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap01/cap01_evolucao_da_ia.ipynb"><svg><use href="#i-play"/></svg>Abrir no Colab</a>
+              <a class="chip alt" href="https://github.com/brunoleomenezes/ginga-dos-numeros/tree/main/cap01"><svg><use href="#i-code"/></svg>Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <img src="img/cap02.svg" loading="lazy" width="1280" height="640" alt="Capítulo 2. O que é inteligência artificial">
+          <div class="body">
+            <div class="meta">Capítulo 2 <em>p. 41 · 10 exemplos</em></div>
+            <h3>O que é inteligência artificial</h3>
+            <p>O que separa regras de aprendizado: como um sistema funciona por dentro, aprendizado de máquina e profundo, e cinco enganos que vale desfazer agora.</p>
+            <details><summary>Exemplos resolvidos</summary><ol>
+              <li>Por que a escala dos números importa</li>
+              <li>Decorar não é aprender</li>
+              <li>Descendo a montanha em cinco passos</li>
+              <li>A reta que aprende com cinco alunos</li>
+              <li>Transformando uma nota em uma probabilidade</li>
+              <li>Classificando pelos vizinhos mais próximos</li>
+              <li>Qual pergunta a árvore deve fazer primeiro</li>
+              <li>Descobrindo grupos sem ninguém dizer quais são</li>
+              <li>A acurácia que engana</li>
+              <li>Como a rede sabe o quanto errou</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap02/cap02_o_que_e_ia.ipynb"><svg><use href="#i-play"/></svg>Abrir no Colab</a>
+              <a class="chip alt" href="https://github.com/brunoleomenezes/ginga-dos-numeros/tree/main/cap02"><svg><use href="#i-code"/></svg>Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <img src="img/cap03.svg" loading="lazy" width="1280" height="640" alt="Capítulo 3. Três algoritmos por dentro">
+          <div class="body">
+            <div class="meta">Capítulo 3 <em>p. 71 · 10 exemplos</em></div>
+            <h3>Três algoritmos por dentro</h3>
+            <p>Agrupar sem gabarito com o K-means, prever um número com a regressão linear e decidir quando a reta não basta, com uma rede neural treinada passo a passo.</p>
+            <details><summary>Exemplos resolvidos</summary><ol>
+              <li>Por que a escala dos números importa</li>
+              <li>Uma rodada completa de K-means</li>
+              <li>O mesmo K-means com um chute ruim</li>
+              <li>A reta que aprende com oito atendimentos</li>
+              <li>Descendo a montanha: o gradiente descendente</li>
+              <li>Passo curto demais, passo longo demais</li>
+              <li>Um neurônio sozinho diante da regra da discordância</li>
+              <li>A passagem para frente com os pesos iniciais</li>
+              <li>Uma rodada completa de retropropagação</li>
+              <li>O que a rede descobriu sozinha</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap03/cap03_tres_algoritmos.ipynb"><svg><use href="#i-play"/></svg>Abrir no Colab</a>
+              <a class="chip alt" href="https://github.com/brunoleomenezes/ginga-dos-numeros/tree/main/cap03"><svg><use href="#i-code"/></svg>Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <img src="img/cap04.svg" loading="lazy" width="1280" height="640" alt="Capítulo 4. Do texto ao número">
+          <div class="body">
+            <div class="meta">Capítulo 4 <em>p. 98 · 10 exemplos</em></div>
+            <h3>Do texto ao número</h3>
+            <p>A máquina só faz conta: cortar o texto em tokens, contar palavras e medir semelhança, ver o significado como posição e prever a próxima palavra. Fluência não é verdade.</p>
+            <details><summary>Exemplos resolvidos</summary><ol>
+              <li>Fundindo letras em pedaços: o BPE em miniatura</li>
+              <li>Contar palavras e medir o ângulo entre dois textos</li>
+              <li>Dar mais peso ao que é raro</li>
+              <li>Contar quem anda com quem: co-ocorrência e PPMI</li>
+              <li>Cada palavra vira um ponto no plano</li>
+              <li>Um modelo de linguagem feito de contagens</li>
+              <li>A probabilidade de uma frase e a perplexidade</li>
+              <li>O softmax e o botão da temperatura</li>
+              <li>Escrever uma frase, palavra por palavra</li>
+              <li>A resposta mais frequente e a resposta certa</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap04/cap04_do_texto_ao_numero.ipynb"><svg><use href="#i-play"/></svg>Abrir no Colab</a>
+              <a class="chip alt" href="https://github.com/brunoleomenezes/ginga-dos-numeros/tree/main/cap04"><svg><use href="#i-code"/></svg>Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <img src="img/cap05.svg" loading="lazy" width="1280" height="640" alt="Capítulo 5. A atenção por dentro">
+          <div class="body">
+            <div class="meta">Capítulo 5 <em>p. 114 · 10 exemplos</em></div>
+            <h3>A atenção por dentro</h3>
+            <p>Consulta, chave e valor; da pontuação ao peso, e do peso à mistura; posição, máscara, várias cabeças e o bloco completo do Transformer. E o preço da atenção.</p>
+            <details><summary>Exemplos resolvidos</summary><ol>
+              <li>O verbo está a quatro palavras do sujeito</li>
+              <li>Cada palavra vira uma consulta, uma chave e um valor</li>
+              <li>Do produto escalar aos pesos: o softmax com escala</li>
+              <li>Misturar os valores: o novo vetor da palavra</li>
+              <li>Sem posição, a ordem desaparece</li>
+              <li>A máscara causal: cada palavra só vê o passado</li>
+              <li>Duas cabeças, duas perguntas</li>
+              <li>Um bloco inteiro, para a palavra “nota”</li>
+              <li>A pilha de dois blocos e a previsão da próxima palavra</li>
+              <li>Quantas contas custa ler um texto longo</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap05/cap05_a_atencao_por_dentro.ipynb"><svg><use href="#i-play"/></svg>Abrir no Colab</a>
+              <a class="chip alt" href="https://github.com/brunoleomenezes/ginga-dos-numeros/tree/main/cap05"><svg><use href="#i-code"/></svg>Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <img src="img/cap06.svg" loading="lazy" width="1280" height="640" alt="Capítulo 6. Como nasce um assistente">
+          <div class="body">
+            <div class="meta">Capítulo 6 <em>p. 129 · 10 exemplos</em></div>
+            <h3>Como nasce um assistente</h3>
+            <p>Do pré-treino ao ajuste: dar um número ao erro e reduzi-lo, o custo de treinar, cache e escolha da palavra, instruções e preferências, alucinação.</p>
+            <details><summary>Exemplos resolvidos</summary><ol>
+              <li>Dar um número ao erro: a perda do mini-Transformer</li>
+              <li>Um passo de gradiente: a palavra certa sobe</li>
+              <li>Treinar de verdade: a descida do gradiente recupera as contagens</li>
+              <li>Quanto custa treinar: a conta de bolso de 6 × N × D</li>
+              <li>Quanta memória o cache de chaves e valores consome</li>
+              <li>O cache muda a ordem de grandeza do tempo de gerar</li>
+              <li>Temperatura, top-k e top-p sobre a mesma distribuição</li>
+              <li>Perda só sobre a resposta: o ajuste por instruções</li>
+              <li>Aprender o que as pessoas preferem: o modelo de recompensa</li>
+              <li>Quanto vale uma nota de teste</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap06/cap06_como_nasce_um_assistente.ipynb"><svg><use href="#i-play"/></svg>Abrir no Colab</a>
+              <a class="chip alt" href="https://github.com/brunoleomenezes/ginga-dos-numeros/tree/main/cap06"><svg><use href="#i-code"/></svg>Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <img src="img/cap07.svg" loading="lazy" width="1280" height="640" alt="Capítulo 7. Agentes: quando o modelo age">
+          <div class="body">
+            <div class="meta">Capítulo 7 <em>p. 144 · 10 exemplos</em></div>
+            <h3>Agentes: quando o modelo age</h3>
+            <p>O laço do agente, a confiabilidade em cadeia e o custo do laço, memória, planos, autonomia com freio contra ordens escondidas, e como medir um agente.</p>
+            <details><summary>Exemplos resolvidos</summary><ol>
+              <li>A ação como próxima palavra: a escolha entre cinco ferramentas</li>
+              <li>A chamada estruturada: o que um validador pega e o que não pega</li>
+              <li>O laço completo, com ferramentas reais</li>
+              <li>Etapas encadeadas: por que 95% por etapa não é 95% no total</li>
+              <li>O custo de um laço de 8 passos e de um de 30</li>
+              <li>Recuperar o trecho certo: produto escalar contra cosseno</li>
+              <li>O plano do fechamento do mês: tempo em sequência e em paralelo</li>
+              <li>Quando vale a pena uma pessoa aprovar a ação</li>
+              <li>Um filtro de palavras contra ordens escondidas em dados</li>
+              <li>Dois agentes, 50 tarefas: a nota e a regularidade</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap07/cap07_agentes.ipynb"><svg><use href="#i-play"/></svg>Abrir no Colab</a>
+              <a class="chip alt" href="https://github.com/brunoleomenezes/ginga-dos-numeros/tree/main/cap07"><svg><use href="#i-code"/></svg>Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <img src="img/cap08.svg" loading="lazy" width="1280" height="640" alt="Capítulo 8. O Jev: decisão calibrada">
+          <div class="body">
+            <div class="meta">Capítulo 8 <em>p. 160 · 10 exemplos</em></div>
+            <h3>O Jev: decisão calibrada</h3>
+            <p>Quando 90% significa 90%: softmax restrito, calibração, a probabilidade como regra de negócio na porta de confiança, e o juiz barato dentro de um pipeline.</p>
+            <details><summary>Exemplos resolvidos</summary><ol>
+              <li>O softmax restrito: três opções, uma resposta válida</li>
+              <li>Score e Noul: a média ponderada e a confiança por dispersão</li>
+              <li>A tabela de confiabilidade e o ECE</li>
+              <li>O Brier premia a verdade, a taxa de acerto não</li>
+              <li>Escalonamento de temperatura: ajustado na validação, medido no teste</li>
+              <li>O campo certo: o mesmo modelo calibrado, medido de duas maneiras</li>
+              <li>O viés de palavra e a calibração contextual</li>
+              <li>A cidade simulada: tokens, requisições e custo</li>
+              <li>A porta de confiança: o limiar vem do custo</li>
+              <li>Modelo pequeno, verificador e escalada: o ponto de equilíbrio</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap08/cap08_jev_decisao_calibrada.ipynb"><svg><use href="#i-play"/></svg>Abrir no Colab</a>
+              <a class="chip alt" href="https://github.com/brunoleomenezes/ginga-dos-numeros/tree/main/cap08"><svg><use href="#i-code"/></svg>Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <div class="art9" aria-hidden="true"><span>Capítulo de fechamento</span></div>
+          <div class="body">
+            <div class="meta">Capítulo 9 <em>p. 179 · fechamento</em></div>
+            <h3>Considerações finais</h3>
+            <p>Uma conversa franca: o que o livro quis ser, e o que não quis; os seis hábitos que ficaram; o que ficou de fora; e como continuar estudando.</p>
+            <details><summary>Seções</summary><ol>
+              <li>O que este livro quis ser, e o que não quis</li>
+              <li>O que ficou: seis hábitos</li>
+              <li>O que ficou de fora</li>
+              <li>Como continuar estudando</li>
+              <li>Uma palavra final</li>
+            </ol></details>
+            <div class="links">
+              <a class="chip" href="https://doi.org/10.5281/zenodo.24277459"><svg><use href="#i-down"/></svg>Ler no livro</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMO ESTUDAR ===================== -->
+  <section id="estudar">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Material complementar</span>
+        <h2>Um livro, dois companheiros</h2>
+        <p class="lead">O livro-texto explica as ideias e resolve cada conta passo a passo. Para que o estudo vire prática, ele vem com um livro de exercícios e com todo o código pronto para rodar, pensados para serem usados juntos, capítulo a capítulo.</p>
+      </div>
+
+      <div class="trio">
+        <div class="vol vol-navy reveal">
+          <img src="img/capa-livro-texto.jpg" width="910" height="1287" loading="lazy" alt="Capa do livro-texto">
+          <span class="tag">Volume 1</span>
+          <h3>O livro-texto</h3>
+          <p>Nove capítulos, 78 exemplos resolvidos, atividades de compreensão e referências em cada capítulo.</p>
+          <a class="btn btn-gold" href="https://doi.org/10.5281/zenodo.24277459"><svg><use href="#i-down"/></svg>Baixar</a>
+        </div>
+        <div class="vol vol-green reveal">
+          <img src="img/capa-livro-exercicios.jpg" width="910" height="1287" loading="lazy" alt="Capa verde do livro de exercícios A ginga dos números">
+          <span class="tag">Volume complementar</span>
+          <h3>O livro de exercícios</h3>
+          <p>Oito listas, uma por capítulo, com os exemplos refeitos em Python, a saída esperada para conferir e desafios. Miolo em preto e branco, para imprimir barato.</p>
+          <a class="btn btn-gold" href="https://doi.org/10.5281/zenodo.24277459"><svg><use href="#i-down"/></svg>Baixar</a>
+        </div>
+        <div class="vol vol-code reveal">
+          <span class="tag">Código aberto</span>
+          <h3>Os notebooks no Colab</h3>
+          <p>Todo o código, comentado linha a linha para quem nunca programou. Basta uma conta Google: nada é instalado e nada é pago.</p>
+<div class="code" aria-label="Exemplo de código do livro"><span class="c"># Capítulo 4, Exemplo 8: o softmax</span>
+<span class="p">&gt;&gt;&gt;</span> np.round(softmax(np.array([2.0, 1.0, 0.1])), 4)
+array([0.659 , 0.2424, 0.0986])</div>
+          <a class="btn btn-navy" href="https://github.com/brunoleomenezes/ginga-dos-numeros"><svg><use href="#i-gh"/></svg>Ver no GitHub</a>
+        </div>
+      </div>
+
+      <h3 class="reveal" style="margin-top:4.5rem">Como estudar, capítulo a capítulo</h3>
+      <ol class="steps">
+        <li class="reveal"><strong>Leia o capítulo</strong> e refaça os exemplos com a calculadora, prevendo o resultado antes de olhar a resposta.</li>
+        <li class="reveal"><strong>Abra a lista no Colab</strong> e <em>digite</em> o código, em vez de copiar: digitar é o que ensina.</li>
+        <li class="reveal"><strong>Execute em ordem</strong> e compare: os números na sua tela devem coincidir com os do livro.</li>
+        <li class="reveal"><strong>Explique com as próprias palavras.</strong> Quem consegue explicar por que deu assim, entendeu.</li>
+      </ol>
+      <p class="reveal" style="margin-top:2rem;color:var(--muted);font-style:italic">O código serve para conferir a conta, e não para substituí-la.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PREFÁCIO ===================== -->
+  <section class="sec-cream preface">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="kicker">Prefácio</span>
+        <h2>Uma contribuição à formação em IA no Brasil</h2>
+        <div class="wave-mini" aria-hidden="true"></div>
+      </div>
+      <figure class="reveal" style="margin:0">
+        <blockquote>
+          <p>“A obra apresenta uma visão ampla dos temas necessários para familiarizar o leitor com os principais conceitos, técnicas e métodos da área.”</p>
+          <p>“<em>A ginga dos números</em> aborda temas complexos com linguagem simples e exemplos que tornam a leitura agradável e enriquecedora. Assim, contribui para ampliar a compreensão da inteligência artificial na sociedade brasileira.”</p>
+        </blockquote>
+        <cite>Fabio Porto <small>Laboratório Nacional de Computação Científica (LNCC)</small></cite>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== AUTOR ===================== -->
+  <section class="sec-navy" id="autor">
+    <div class="wrap author">
+      <img class="photo reveal" src="img/autor.jpg" width="480" height="480" loading="lazy" alt="Retrato de Bruno Menezes">
+      <div class="reveal">
+        <span class="kicker">Sobre o autor</span>
+        <h2>Bruno Menezes</h2>
+        <p class="role">Engenheiro de IA · sistemas com modelos de linguagem · LNCC, Resende (RJ)</p>
+        <p>Especialista em soluções de inteligência artificial no Laboratório Nacional de Computação Científica (LNCC), onde projeta e coloca em produção sistemas baseados em modelos de linguagem em ambientes de computação de alto desempenho.</p>
+        <p>É professor da área de Computação no estado do Rio de Janeiro e escreveu este livro a partir da sala de aula. Doutor e mestre em Modelagem Computacional e Tecnologia Industrial pelo SENAI CIMATEC, com pós-doutorado em inteligência artificial (SENAI CIMATEC e LNCC).</p>
+        <div class="links">
+          <a class="chip" href="https://brunoleomenezes.github.io/"><svg><use href="#i-link"/></svg>Página pessoal</a>
+          <a class="chip" href="http://lattes.cnpq.br/7671983530035555"><svg><use href="#i-link"/></svg>Currículo Lattes</a>
+          <a class="chip" href="https://orcid.org/0000-0001-6249-2395"><svg><use href="#i-link"/></svg>ORCID</a>
+          <a class="chip" href="https://github.com/brunoleomenezes"><svg><use href="#i-gh"/></svg>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DOWNLOAD + CITAR ===================== -->
+  <section class="download" id="citar">
+    <div class="wrap">
+      <div class="box reveal">
+        <span class="kicker">Acesso livre</span>
+        <h2>Comece hoje. <span>É gratuito.</span></h2>
+        <p>O livro-texto e o livro de exercícios estão arquivados no Zenodo, o repositório científico aberto do CERN, com identificador permanente (DOI). Baixe, leia, imprima e estude.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://doi.org/10.5281/zenodo.24277459"><svg><use href="#i-down"/></svg>Baixar no Zenodo</a>
+          <a class="btn btn-ghost" href="https://colab.research.google.com/github/brunoleomenezes/ginga-dos-numeros/blob/main/cap01/cap01_evolucao_da_ia.ipynb"><svg><use href="#i-play"/></svg>Começar pelo Capítulo 1 no Colab</a>
+        </div>
+        <div class="waves" aria-hidden="true"></div>
+      </div>
+
+      <div class="reveal" style="margin-top:5rem">
+        <span class="kicker">Como citar</span>
+        <h2>Usou o livro em aula ou em pesquisa?</h2>
+        <a class="doi-badge" href="https://doi.org/10.5281/zenodo.24277459"><span>DOI</span><span>10.5281/zenodo.24277459</span></a>
+      </div>
+      <div class="cite-grid">
+        <div class="cite-card reveal">
+          <h3>ABNT NBR 6023</h3>
+          <button class="copy" data-copy="abnt">Copiar</button>
+          <p class="abnt" id="abnt">MENEZES, Bruno. <strong>A ginga dos números</strong>: inteligência artificial conta a conta. Rio de Janeiro: Zenodo, 2026. DOI: 10.5281/zenodo.24277459. Disponível em: https://doi.org/10.5281/zenodo.24277459.</p>
+        </div>
+        <div class="cite-card reveal">
+          <h3>BibTeX</h3>
+          <button class="copy" data-copy="bibtex">Copiar</button>
+<pre id="bibtex">@misc{menezes2026ginga,
+  author    = {Menezes, Bruno},
+  title     = {A ginga dos números: inteligência artificial conta a conta},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24277459},
+  url       = {https://doi.org/10.5281/zenodo.24277459}
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="goldline" aria-hidden="true"></div>
+  <div class="waves" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#topo">A ginga <span>dos números</span></a>
+      <p style="font-family:var(--serif);font-style:italic;font-size:1rem;max-width:24rem">Inteligência artificial conta a conta: do neurônio de 1943 aos modelos que agem e decidem.</p>
+    </div>
+    <div>
+      <h4>Estudar</h4>
+      <ul>
+        <li><a href="https://doi.org/10.5281/zenodo.24277459">Baixar o livro (Zenodo)</a></li>
+        <li><a href="https://github.com/brunoleomenezes/ginga-dos-numeros">Notebooks no GitHub</a></li>
+        <li><a href="#capitulos">Capítulos e exemplos</a></li>
+        <li><a href="#citar">Como citar</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Autor</h4>
+      <ul>
+        <li><a href="https://brunoleomenezes.github.io/">brunoleomenezes.github.io</a></li>
+        <li><a href="http://lattes.cnpq.br/7671983530035555">Currículo Lattes</a></li>
+        <li><a href="https://orcid.org/0000-0001-6249-2395">ORCID 0000-0001-6249-2395</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>A ginga dos números · Rio de Janeiro · 2026 · © Bruno Menezes</span>
+    <span>O cenário da empresa ServiPro, usado nos exemplos, é fictício. Código dos notebooks sob licença MIT.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
